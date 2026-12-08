@@ -17,3 +17,7 @@ LDFLAGS := -target x86_64-unknown-windows -fuse-ld=lld-link -nostdlib \
 SRCS := $(shell find src -name '*.c')
 OBJS := $(SRCS:%.c=$(BUILD)/obj/%.o)
 DEPS := $(OBJS:.o=.d)
+
+# QEMU ---------------------------------------------------------------------------------------------------------------------------------------------|
+ESP := $(BUILD)/esp
+OVMF ?= /usr/share/ovmf/OVMF.fd
