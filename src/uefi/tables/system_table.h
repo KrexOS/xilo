@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#ifndef XILO_UEFI_SYSTEM_TABLE_H
-#define XILO_UEFI_SYSTEM_TABLE_H
+#ifndef XILO_UEFI_TABLES_SYSTEM_TABLE_H
+#define XILO_UEFI_TABLES_SYSTEM_TABLE_H
 
-// PROJECT IMPORTS ---------------------------------------------------------------------------------------------------------------------------------|
-#include "uefi/types.h"
-#include "uefi/console.h"
+// PROJECT HEADERS ---------------------------------------------------------------------------------------------------------------------------------|
+#include "uefi/base/types.h"
+#include "uefi/protocols/console.h"
 
 // SYSTEM TABLE ------------------------------------------------------------------------------------------------------------------------------------|
 typedef struct {
