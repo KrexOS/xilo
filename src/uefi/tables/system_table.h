@@ -5,6 +5,7 @@
 // PROJECT HEADERS ---------------------------------------------------------------------------------------------------------------------------------|
 #include "uefi/base/types.h"
 #include "uefi/protocols/console.h"
+#include "uefi/tables/boot_services.h"
 
 // SYSTEM TABLE ------------------------------------------------------------------------------------------------------------------------------------|
 typedef struct {
@@ -15,6 +16,12 @@ typedef struct {
     void *ConIn;
     EFI_HANDLE ConsoleOutHandle;
     EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *ConOut;
+    EFI_HANDLE StandardErrorHandle;
+    EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *StdErr;
+    void *RuntimeServices;
+    EFI_BOOT_SERVICES *BootServices;
+    UINTN NumberOfTableEntries;
+    void *ConfigurationTable;
 } EFI_SYSTEM_TABLE;
 
 #endif

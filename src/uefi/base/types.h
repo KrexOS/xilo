@@ -6,6 +6,7 @@
 typedef unsigned char BOOLEAN;
 typedef unsigned char UINT8;
 typedef unsigned short UINT16;
+typedef short INT16;
 typedef unsigned int UINT32;
 typedef unsigned long long UINT64;
 typedef unsigned long long UINTN;
@@ -30,6 +31,41 @@ typedef struct {
     UINT32 CRC32;
     UINT32 Reserved;
 } EFI_TABLE_HEADER;
+
+// Calendar time, 16 bytes, appears inside file info
+typedef struct {
+    UINT16 Year;
+    UINT8 Month;
+    UINT8 Day;
+    UINT8 Hour;
+    UINT8 Minute;
+    UINT8 Second;
+    UINT8 Pad1;
+    UINT32 Nanosecond;
+    INT16 TimeZone;
+    UINT8 Daylight;
+    UINT8 Pad2;
+} EFI_TIME;
+
+// MEMORY TYPES ------------------------------------------------------------------------------------------------------------------------------------|
+typedef enum {
+    EfiReservedMemoryType,
+    EfiLoaderCode,
+    EfiLoaderData,
+    EfiBootServicesCode,
+    EfiBootServicesData,
+    EfiRuntimeServicesCode,
+    EfiRuntimeServicesData,
+    EfiConventionalMemory,
+    EfiUnusableMemory,
+    EfiACPIReclaimMemory,
+    EfiACPIMemoryNVS,
+    EfiMemoryMappedIO,
+    EfiMemoryMappedIOPortSpace,
+    EfiPalCode,
+    EfiPersistentMemory,
+    EfiUnacceptedMemoryType
+} EFI_MEMORY_TYPE;
 
 // STATUS CODES ------------------------------------------------------------------------------------------------------------------------------------|
 #define EFI_ERROR_BIT 0x8000000000000000ULL
